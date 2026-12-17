@@ -1,40 +1,68 @@
-@charset "utf-8";
 /* Overall Page Setup */
-body {
+* {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  background-color: #0f0e17; /* Deep dark purple-black background */
+}
+
+body {
+  background-color: #0f0e17;
   color: #f8f8f2;
   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  text-align: center; /* Centers your heading, text, and image */
+  min-height: 100vh;
 }
 
-/* Modern Centered Navigation Bar */
-ul {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-  background-color: #161426;
-  border-bottom: 2px solid #f472b6; /* Soft neon pink accent line */
+/* Sticky Top Navigation Bar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: flex;
-  justify-content: center; /* Centers the nav links */
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32px;
+  height: 68px;
+  background-color: rgba(22, 20, 38, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba(244, 114, 182, 0.35);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
-ul li a {
-  display: block;
-  position: relative; /* Needed so the underline stays attached to each button */
-  color: #fbcfe8;
-  text-align: center;
-  padding: 16px 26px;
+/* Left Brand Badge */
+.brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #f472b6, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Center 2-Tab Navigation */
+.nav-links {
+  display: flex;
+  list-style: none;
+  height: 100%;
+}
+
+.nav-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 28px;
+  color: #cbd5e1;
   text-decoration: none;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  font-size: 0.98rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
   transition: color 0.25s ease, background-color 0.25s ease;
 }
 
-/* The hidden glowing underline */
-ul li a::after {
+.nav-btn::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -47,48 +75,177 @@ ul li a::after {
   transition: width 0.25s ease;
 }
 
-/* Hover effects */
-ul li a:hover {
-  background-color: #261e3f;
+.nav-btn:hover,
+.nav-btn.active {
   color: #ffffff;
+  background-color: rgba(38, 30, 63, 0.7);
 }
 
-ul li a:hover::after {
-  width: 80%; /* Expands the glowing line outward on hover */
+.nav-btn:hover::after,
+.nav-btn.active::after {
+  width: 80%;
 }
 
-/* Gradient Heading */
-h2 {
-  font-size: 2.5rem;
-  margin: 40px 10px 10px;
-  background: linear-gradient(90deg, #f472b6, #a78bfa); /* Clove pink-to-purple gradient */
+/* Right Status Pill */
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: rgba(244, 114, 182, 0.12);
+  border: 1px solid rgba(244, 114, 182, 0.35);
+  color: #fbcfe8;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #f472b6;
+  box-shadow: 0 0 8px #f472b6;
+}
+
+/* Main Content Container */
+.container {
+  max-width: 1350px;
+  margin: 0 auto;
+  padding: 50px 20px 70px;
+  text-align: center;
+}
+
+.tab-content {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Typography */
+h1 {
+  font-size: 2.7rem;
+  margin-bottom: 14px;
+  background: linear-gradient(90deg, #f472b6, #a78bfa);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
 }
 
-/* Subtitle Paragraph */
-p {
+.subtitle {
   font-size: 1.1rem;
   color: #cbd5e1;
-  max-width: 600px;
-  margin: 0 auto 30px;
+  max-width: 620px;
+  margin: 0 auto 32px;
   line-height: 1.6;
-  padding: 0 15px;
 }
 
-/* Styled Image with Rounded Corners & Glow */
-img {
-  max-width: 750px;
-  width: 90%; /* Makes it shrink nicely on smaller screens */
+/* Hero Image Frame */
+.hero-img {
+  width: 100%;
+  max-width: 760px;
   height: auto;
   border-radius: 16px;
   border: 2px solid rgba(244, 114, 182, 0.35);
-  box-shadow: 0 10px 35px rgba(167, 139, 250, 0.25);
-  margin-bottom: 50px;
+  box-shadow: 0 12px 35px rgba(167, 139, 250, 0.25);
   transition: transform 0.3s ease;
 }
 
-img:hover {
-  transform: scale(1.015); /* Gentle zoom when you hover over the image */
+.hero-img:hover {
+  transform: scale(1.015);
+}
+
+/* Stats Row on Home */
+.stats-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.stat-card {
+  background-color: #161426;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 12px;
+  padding: 16px 26px;
+  min-width: 160px;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #f472b6;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+/* CSP Projects Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(392px, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.project-card {
+  background-color: #161426;
+  border: 1px solid rgba(244, 114, 182, 0.25);
+  border-radius: 14px;
+  padding: 24px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: #f472b6;
+}
+
+.project-card h3 {
+  color: #fbcfe8;
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}
+
+.project-card p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.project-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: rgba(167, 139, 250, 0.15);
+  color: #c4b5fd;
+}
+
+/* Mobile Tweaks */
+@media (max-width: 600px) {
+  .status-pill {
+    display: none;
+  }
+  .navbar {
+    padding: 0 16px;
+  }
+  .nav-btn {
+    padding: 0 16px;
+  }
 }
