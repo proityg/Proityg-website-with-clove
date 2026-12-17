@@ -1,21 +1,99 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
-	<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proityg | CSP Portfolio</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<ul>
-  <li><a href="index.html">Home</a></li>
-  <li><a href="news.html">News</a></li>
-  <li><a href="contact.html">Contact</a></li>
-  <li><a href="about.html">About</a></li>
-</ul>
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <div class="brand">PROITYG</div>
+    
+    <div class="nav-links">
+      <a href="index.html" class="nav-btn active">Home</a>
+    <a href="projects.html" class="nav-btn">CSP Projects</a>
+    </div>
 
-<h2>Proityg is the Best</h2>
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span>AP CSP Portfolio</span>
+    </div>
+  </nav>
 
-<p>Protig hit immortal 3 episode 2 act 3 276 rr solo queuing with only clove.</p>
-<img src= "https://imageio.forbes.com/specials-images/imageserve/65ff3fefa4d4cfc35a9fc1fe/0x0.jpg?format=jpg&height=900&width=1600&fit=bounds">
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- HOME TAB -->
+    <section id="home" class="tab-content active">
+      <h1>Proityg is the Best</h1>
+      <p class="subtitle">
+        Protig hit Immortal 3 Episode 2 Act 3 at 276 RR solo queuing with only Clove.
+      </p>
+
+      <!-- Replace "my-image.jpg" with your exact Clove image filename -->
+      <img src="https://imageio.forbes.com/specials-images/imageserve/65ff3fefa4d4cfc35a9fc1fe/0x0.jpg?format=jpg&height=900&width=1600&fit=bounds" alt="Clove" class="hero-img">
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value">Immortal 3</div>
+          <div class="stat-label">Peak Rank</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">276 RR</div>
+          <div class="stat-label">Ep 2 Act 3</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Clove Only</div>
+          <div class="stat-label">Solo Queue</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CSP PROJECTS TAB -->
+    <section id="projects" class="tab-content">
+      <h1>CSP Projects</h1>
+      <p class="subtitle">
+        A collection of the apps, games, and programs built in Computer Science Principles.
+      </p>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>Project 1</h3>
+          <p>Replace this text with a short description of your first CSP project and what it does.</p>
+          <span class="project-tag">HTML / CSS</span>
+        </div>
+
+        <div class="project-card">
+          <h3>Project 2</h3>
+          <p>Replace this text with a short description of another app, game, or assignment you made.</p>
+          <span class="project-tag">JavaScript</span>
+        </div>
+
+        <div class="project-card">
+          <h3>Project 3</h3>
+          <p>Replace this text with your Create Task or another favorite project from class.</p>
+          <span class="project-tag">AP CSP</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function showTab(tabId, clickedBtn) {
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.getElementById(tabId).classList.add('active');
+      clickedBtn.classList.add('active');
+    }
+  </script>
+
 </body>
 </html>
-
