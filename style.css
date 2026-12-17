@@ -1,33 +1,94 @@
 @charset "utf-8";
+/* Overall Page Setup */
 body {
   margin: 0;
   padding: 0;
+  background-color: #0f0e17; /* Deep dark purple-black background */
+  color: #f8f8f2;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  text-align: center; /* Centers your heading, text, and image */
 }
 
-h2, p {
-  margin: 10px;
-}
-
+/* Modern Centered Navigation Bar */
 ul {
   list-style-type: none;
   margin: 0;
   padding: 0;
-  overflow: hidden;
-  background-color: #333333;
-}
-
-ul li {
-  float: left;
+  background-color: #161426;
+  border-bottom: 2px solid #f472b6; /* Soft neon pink accent line */
+  display: flex;
+  justify-content: center; /* Centers the nav links */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 }
 
 ul li a {
   display: block;
-  color: pink;
+  position: relative; /* Needed so the underline stays attached to each button */
+  color: #fbcfe8;
   text-align: center;
-  padding: 14px 16px;
+  padding: 16px 26px;
   text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: color 0.25s ease, background-color 0.25s ease;
 }
 
+/* The hidden glowing underline */
+ul li a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f472b6, #a78bfa);
+  box-shadow: 0 0 10px #f472b6;
+  transform: translateX(-50%);
+  transition: width 0.25s ease;
+}
+
+/* Hover effects */
 ul li a:hover {
-  background-color: #111111;
+  background-color: #261e3f;
+  color: #ffffff;
+}
+
+ul li a:hover::after {
+  width: 80%; /* Expands the glowing line outward on hover */
+}
+
+/* Gradient Heading */
+h2 {
+  font-size: 2.5rem;
+  margin: 40px 10px 10px;
+  background: linear-gradient(90deg, #f472b6, #a78bfa); /* Clove pink-to-purple gradient */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+}
+
+/* Subtitle Paragraph */
+p {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  max-width: 600px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+  padding: 0 15px;
+}
+
+/* Styled Image with Rounded Corners & Glow */
+img {
+  max-width: 750px;
+  width: 90%; /* Makes it shrink nicely on smaller screens */
+  height: auto;
+  border-radius: 16px;
+  border: 2px solid rgba(244, 114, 182, 0.35);
+  box-shadow: 0 10px 35px rgba(167, 139, 250, 0.25);
+  margin-bottom: 50px;
+  transition: transform 0.3s ease;
+}
+
+img:hover {
+  transform: scale(1.015); /* Gentle zoom when you hover over the image */
 }
