@@ -1,0 +1,12 @@
+@charset "utf-8";
+body{
+	background-color: mediumslateblue;
+}
+
+img{
+	width: 300px;
+}
+
+h2 {text-decoration: underline wavy gold 5px;
+	color: antiquewhite
+}
